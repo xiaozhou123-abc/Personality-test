@@ -1,5 +1,6 @@
 import path from 'path'
 import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import JavaScriptObfuscator from 'javascript-obfuscator'
 
 const shouldObfuscate = process.env.OBFUSCATE_CLIENT === 'true'
@@ -10,7 +11,7 @@ export default defineConfig({
   build: {
     sourcemap: false,
   },
-  plugins: shouldObfuscate ? [{
+  plugins: [tailwindcss(), ...(shouldObfuscate ? [{
     name: 'obfuscate-client-bundle',
     apply: 'build',
     renderChunk(code, chunk) {
@@ -31,7 +32,7 @@ export default defineConfig({
         map: null,
       }
     },
-  }] : [],
+  }] : [])],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
