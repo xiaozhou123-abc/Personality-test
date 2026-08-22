@@ -6,24 +6,9 @@ import { AppContainer, ErrorRender } from "@lark-apaas/client-toolkit-lite";
 import App from "./app";
 import "./index.css";
 
-// The platform template may leave the basename placeholder unresolved when
-// the app is deployed as a standalone Vite site.
-const platformWindow =
-  typeof window !== "undefined"
-    ? (window as Window & { __BASENAME__?: unknown })
-    : undefined;
-const configuredBasePath =
-  typeof platformWindow?.__BASENAME__ === "string"
-    ? platformWindow.__BASENAME__
-    : "/";
-const basename =
-  configuredBasePath.includes("{{") || configuredBasePath.includes("}}")
-    ? "/"
-    : configuredBasePath || "/";
-
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter basename={basename}>
+    <BrowserRouter basename="/">
       <AppContainer>
         <ErrorBoundary
           fallbackRender={({ error, resetErrorBoundary }) => (
