@@ -1,8 +1,37 @@
 import path from 'path'
-import { defineConfig } from '@lark-apaas/coding-preset-vite-react'
+import { defineConfig } from 'vite'
+import JavaScriptObfuscator from 'javascript-obfuscator'
+
+const shouldObfuscate = process.env.OBFUSCATE_CLIENT === 'true'
 
 export default defineConfig({
-  base: process.env.DEPLOY_BASE_PATH || "/",
+  // CloudBase mounts this site below /xiaozhou/. Local development stays at /.
+  base: process.env.DEPLOY_BASE_PATH || '/',
+  build: {
+    sourcemap: false,
+  },
+  plugins: shouldObfuscate ? [{
+    name: 'obfuscate-client-bundle',
+    apply: 'build',
+    renderChunk(code, chunk) {
+      if (!chunk.isEntry) return null
+      return {
+        code: JavaScriptObfuscator.obfuscate(code, {
+          compact: true,
+          controlFlowFlattening: false,
+          deadCodeInjection: false,
+          identifierNamesGenerator: 'hexadecimal',
+          renameGlobals: false,
+          selfDefending: false,
+          splitStrings: false,
+          stringArray: true,
+          stringArrayRotate: true,
+          stringArrayThreshold: 0.75,
+        }).getObfuscatedCode(),
+        map: null,
+      }
+    },
+  }] : [],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),

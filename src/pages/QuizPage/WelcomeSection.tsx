@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { TestHistory, TestMode } from './QuizPage';
 
-const HERO_IMAGE = '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkreiawygms_ve_miaoda';
+const HERO_IMAGE = `${import.meta.env.BASE_URL}images/hero.svg`;
 interface Props { onStart: (name: string, mode: TestMode) => void; history: TestHistory[]; dark: boolean; onTheme: () => void }
 
 export default function WelcomeSection({ onStart, history, dark, onTheme }: Props) {
@@ -17,7 +17,7 @@ export default function WelcomeSection({ onStart, history, dark, onTheme }: Prop
       <motion.div initial={{ opacity: 0, y: -15 }} animate={{ opacity: 1, y: 0 }} className="mb-5 flex items-center gap-2"><Scroll className="h-5 w-5 text-primary" /><span className="text-sm tracking-[0.35em] text-muted-foreground">国风性格测试</span><Scroll className="h-5 w-5 text-primary" /></motion.div>
       <motion.h1 initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="text-4xl font-bold leading-tight md:text-6xl">你的性格最像<br /><span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">哪位历史人物？</span></motion.h1>
       <p className="mt-5 max-w-xl text-muted-foreground">随机抽取 10 题，生成多维性格画像、前三匹配人物与专属古风签名。</p>
-      <div className="mt-8 grid w-full max-w-xl gap-3 sm:grid-cols-3"><Feature icon={<BookOpen />} text="随机题库" /><Feature icon={<Users />} text="20+ 人物" /><Feature icon={<Sparkles />} text="雷达画像" /></div>
+      <div className="mt-8 grid w-full max-w-xl gap-3 sm:grid-cols-3"><Feature icon={<BookOpen />} text="随机题库" /><Feature icon={<Users />} text="20 位人物" /><Feature icon={<Sparkles />} text="雷达画像" /></div>
       <div className="mt-7 flex w-full max-w-xl flex-col gap-3 sm:flex-row"><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="输入昵称（可选）" className="h-12 bg-card/70" /><Button variant={mode === 'normal' ? 'default' : 'outline'} className="h-12 gap-2" onClick={() => setMode('normal')}><BookOpen className="h-4 w-4" />标准测试</Button><Button variant={mode === 'intuition' ? 'default' : 'outline'} className="h-12 gap-2" onClick={() => setMode('intuition')}><Timer className="h-4 w-4" />直觉 10 秒</Button></div>
       <Button size="lg" onClick={() => onStart(name, mode)} className="mt-6 h-14 px-12 text-base shadow-lg">开始测试 <span className="ml-2">→</span></Button>
       {history.length > 0 && <div className="mt-8 w-full max-w-xl rounded-xl border border-border/40 bg-card/65 p-4 text-left backdrop-blur"><div className="mb-2 flex items-center gap-2 font-medium"><History className="h-4 w-4 text-primary" />最近测试</div><div className="flex flex-wrap gap-2">{history.slice(0, 3).map((h) => <span key={h.id} className="rounded-full bg-primary/10 px-3 py-1 text-xs">{h.nickname} · {h.character} {h.percent}%</span>)}</div></div>}

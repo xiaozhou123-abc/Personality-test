@@ -11,6 +11,8 @@ export interface ICharacter {
   imageUrl: string
 }
 
+const portraitImage = `${import.meta.env.BASE_URL}images/portrait.svg`
+
 export const MOCK_CHARACTERS: ICharacter[] = [
   {
     id: 'libai',
@@ -25,7 +27,7 @@ export const MOCK_CHARACTERS: ICharacter[] = [
       '开创浪漫主义诗风，影响后世千年文学发展',
       '与杜甫并称"李杜"，为中国文学史上的双子星座'
     ],
-    imageUrl: '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkrejnonggs_ve_miaoda'
+    imageUrl: portraitImage
   },
   {
     id: 'sushi',
@@ -40,7 +42,7 @@ export const MOCK_CHARACTERS: ICharacter[] = [
       '开创豪放词派，与辛弃疾并称"苏辛"',
       '为官一任造福一方，苏堤至今仍存'
     ],
-    imageUrl: '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkreiso2uew_ve_miaoda'
+    imageUrl: portraitImage
   },
   {
     id: 'caocao',
@@ -55,7 +57,7 @@ export const MOCK_CHARACTERS: ICharacter[] = [
       '实行屯田制，恢复农业生产与社会秩序',
       '建安文学开创者，留下《短歌行》等千古名篇'
     ],
-    imageUrl: '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkrehojgogs_ve_miaoda'
+    imageUrl: portraitImage
   },
   {
     id: 'zhugeliang',
@@ -70,7 +72,7 @@ export const MOCK_CHARACTERS: ICharacter[] = [
       '六出祁山北伐中原，鞠躬尽瘁死而后已',
       '发明木牛流马、诸葛连弩等，智慧化身'
     ],
-    imageUrl: '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkrekbeq6ds_ve_miaoda'
+    imageUrl: portraitImage
   },
   {
     id: 'wuzetian',
@@ -85,7 +87,7 @@ export const MOCK_CHARACTERS: ICharacter[] = [
       '开创殿试和武举，完善科举制度',
       '重用贤能，为开元盛世奠定重要基础'
     ],
-    imageUrl: '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkrejyprsns_ve_miaoda'
+    imageUrl: portraitImage
   },
   {
     id: 'yuefei',
@@ -100,7 +102,7 @@ export const MOCK_CHARACTERS: ICharacter[] = [
       '缔造"撼山易，撼岳家军难"的军事传奇',
       '精忠报国精神成为中华民族精神象征'
     ],
-    imageUrl: '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkrefmnwwiw_ve_miaoda'
+    imageUrl: portraitImage
   },
   {
     id: 'taoyuanming',
@@ -115,7 +117,7 @@ export const MOCK_CHARACTERS: ICharacter[] = [
       '《桃花源记》塑造中国人的精神理想国',
       '不为五斗米折腰，成为隐逸文化的象征'
     ],
-    imageUrl: '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkreiawyehs_ve_miaoda'
+    imageUrl: portraitImage
   },
   {
     id: 'liqingzhao',
@@ -130,13 +132,23 @@ export const MOCK_CHARACTERS: ICharacter[] = [
       '词作独树一帜，创"易安体"影响深远',
       '《金石录》与丈夫赵明诚共著，金石学名著'
     ],
-    imageUrl: '/spark/app/app_17cm1zb6jz8/runtime/api/v1/storage/object/bucket_aadkreqcylmkq_static/static%2Faadkrekavcirs_ve_miaoda'
+    imageUrl: portraitImage
   }
 ]
 
-// 扩展人物库：用于分类入口与排行榜展示（题目权重会自然偏向基础八位）
 const EXTRA_CHARACTERS: ICharacter[] = [
-  ['杜甫','唐','沉郁坚韧','会当凌绝顶，一览众山小。'], ['辛弃疾','宋','豪情报国','醉里挑灯看剑，梦回吹角连营。'], ['王阳明','明','知行合一','此心光明，亦复何言。'], ['杨贵妃','唐','明艳多情','回眸一笑百媚生。'], ['朱元璋','明','坚忍果决','驱除胡虏，恢复中华。'], ['司马迁','汉','求真坚守','人固有一死，或重于泰山。'], ['屈原','战国','忠贞浪漫','路漫漫其修远兮，吾将上下而求索。'], ['白居易','唐','平易真诚','同是天涯沦落人，相逢何必曾相识。'], ['王羲之','东晋','潇洒从容','仰观宇宙之大，俯察品类之盛。'], ['班超','汉','勇毅进取','不入虎穴，不得虎子。'], ['花木兰','南北朝','勇敢独立','谁说女子不如男。'], ['戚继光','明','严谨担当','封侯非我意，但愿海波平。']
-].map(([name, dynasty, tag, quote], i) => ({ id: `extra-${i}`, name, dynasty, tags: [tag], quote, bio: `${name}是中国历史上极具代表性的人物。`, personality: `你身上有${tag}的气质，愿意把热爱变成长期行动。`, achievements: [`留下影响深远的历史篇章`, `成为后世反复讨论的文化符号`], imageUrl: MOCK_CHARACTERS[i % MOCK_CHARACTERS.length].imageUrl }));
+  { id: 'dufu', name: '杜甫', dynasty: '唐', tags: ['沉郁坚韧', '心怀天下', '务实担当'], quote: '会当凌绝顶，一览众山小。', bio: '杜甫是唐代现实主义诗人，以深切的人文关怀和坚韧品格著称。', personality: '你重视责任与真实，面对困难能长期投入，也愿意为身边的人承担。', achievements: ['现实主义诗歌代表人物', '留下诗史般的时代记录'], imageUrl: portraitImage },
+  { id: 'xinqiji', name: '辛弃疾', dynasty: '宋', tags: ['豪情报国', '锐意进取', '文武兼备'], quote: '醉里挑灯看剑，梦回吹角连营。', bio: '辛弃疾是南宋豪放词代表人物，兼具理想、行动力与不屈意志。', personality: '你有很强的目标感，愿意把热爱变成行动，在压力下仍保持锋芒。', achievements: ['开拓豪放词的重要作家', '留下大量爱国题材名篇'], imageUrl: portraitImage },
+  { id: 'wangyangming', name: '王阳明', dynasty: '明', tags: ['知行合一', '笃定自省', '从容通达'], quote: '此心光明，亦复何言。', bio: '王阳明是明代思想家、军事家，提出知行合一与致良知。', personality: '你习惯向内寻找答案，重视把想法落到行动，也能在复杂处保持清醒。', achievements: ['创立阳明心学', '提出知行合一的实践思想'], imageUrl: portraitImage },
+  { id: 'yangguifei', name: '杨贵妃', dynasty: '唐', tags: ['明艳多情', '感受敏锐', '审美出众'], quote: '回眸一笑百媚生。', bio: '杨贵妃是盛唐文化记忆中极具代表性的人物，擅音律舞蹈。', personality: '你对情感与美有敏锐感受，懂得营造氛围，也珍视真诚连接。', achievements: ['盛唐审美文化的重要符号', '擅长音乐与舞蹈艺术'], imageUrl: portraitImage },
+  { id: 'zhuyuanzhang', name: '朱元璋', dynasty: '明', tags: ['坚忍果决', '逆境成长', '执行有力'], quote: '驱除胡虏，恢复中华。', bio: '朱元璋出身寒微，经历乱世后建立明朝，展现出极强的生存与组织能力。', personality: '你在逆境中韧性很强，做事讲结果，愿意从零开始建立秩序。', achievements: ['建立明朝并完成统一', '重建战后社会秩序'], imageUrl: portraitImage },
+  { id: 'simaqian', name: '司马迁', dynasty: '汉', tags: ['求真坚守', '隐忍不屈', '目光长远'], quote: '人固有一死，或重于泰山。', bio: '司马迁是西汉史学家，以坚韧意志完成中国首部纪传体通史。', personality: '你看重长期价值，即使过程艰难也愿意守住原则并完成使命。', achievements: ['撰写《史记》', '奠定纪传体史学范式'], imageUrl: portraitImage },
+  { id: 'quyuan', name: '屈原', dynasty: '战国', tags: ['忠贞浪漫', '理想炽热', '不随流俗'], quote: '路漫漫其修远兮，吾将上下而求索。', bio: '屈原是战国时期诗人与政治家，以忠诚、理想和独立精神流传后世。', personality: '你对信念投入很深，不愿随波逐流，常以理想推动自己前行。', achievements: ['开创楚辞文学传统', '成为爱国与求索精神象征'], imageUrl: portraitImage },
+  { id: 'baijuyi', name: '白居易', dynasty: '唐', tags: ['平易真诚', '体察人情', '温和通达'], quote: '同是天涯沦落人，相逢何必曾相识。', bio: '白居易是唐代诗人，作品平易近人，关注普通人的处境与感受。', personality: '你擅长共情，愿意照顾关系中的每个人，也能把复杂事说得明白。', achievements: ['倡导平易晓畅的诗风', '留下广泛流传的叙事诗篇'], imageUrl: portraitImage },
+  { id: 'wangxizhi', name: '王羲之', dynasty: '东晋', tags: ['潇洒从容', '专注自得', '雅致自律'], quote: '仰观宇宙之大，俯察品类之盛。', bio: '王羲之是东晋书法家，其书法成就与生活审美影响深远。', personality: '你追求有节奏的生活，能在专注中沉淀，也珍惜自然与兴趣。', achievements: ['被尊为书圣', '《兰亭集序》成为书法经典'], imageUrl: portraitImage },
+  { id: 'banchao', name: '班超', dynasty: '汉', tags: ['勇毅进取', '善于开拓', '临机应变'], quote: '不入虎穴，不得虎子。', bio: '班超是东汉名将与外交家，长期经营西域，行动果断而善谋略。', personality: '你愿意走进未知领域，遇到机会敢于下注，也能快速适应变化。', achievements: ['经营西域三十余年', '维护丝路地区的交流秩序'], imageUrl: portraitImage },
+  { id: 'mulan', name: '花木兰', dynasty: '南北朝', tags: ['勇敢独立', '担当守护', '坚韧果断'], quote: '万里赴戎机，关山度若飞。', bio: '花木兰是中国文学传统中的巾帼英雄形象，象征勇气与担当。', personality: '你在关键时刻敢于站出来，对重要的人和事有强烈守护欲。', achievements: ['中国文化中的经典女性英雄', '成为勇敢担当的长期象征'], imageUrl: portraitImage },
+  { id: 'qijiguang', name: '戚继光', dynasty: '明', tags: ['严谨担当', '练兵有方', '务实坚决'], quote: '封侯非我意，但愿海波平。', bio: '戚继光是明代名将，重视训练、纪律与长期建设。', personality: '你做事注重方法与标准，愿意通过持续训练把团队带到更高水平。', achievements: ['抗倭并保卫东南海疆', '著有《纪效新书》'], imageUrl: portraitImage },
+]
 
-MOCK_CHARACTERS.push(...EXTRA_CHARACTERS);
+MOCK_CHARACTERS.push(...EXTRA_CHARACTERS)

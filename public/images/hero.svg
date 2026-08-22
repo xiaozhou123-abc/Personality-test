@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">水墨山水与古人剪影</title>
+  <desc id="desc">用于历史人物性格测试的本地水墨风背景</desc>
+  <rect width="1600" height="900" fill="#e9e1d1"/>
+  <path d="M0 610C180 500 290 590 440 450C550 350 655 515 770 405C890 290 1005 470 1125 350C1255 225 1405 355 1600 180V900H0Z" fill="#5f6e62" opacity=".45"/>
+  <path d="M0 720C180 620 350 750 510 605C665 470 820 690 970 530C1100 390 1320 580 1600 430V900H0Z" fill="#304539" opacity=".48"/>
+  <path d="M0 760C260 660 420 815 640 695C850 575 1120 785 1600 610V900H0Z" fill="#1f3029" opacity=".65"/>
+  <circle cx="1250" cy="195" r="92" fill="#bd4a3f" opacity=".68"/>
+  <path d="M820 220c-58 31-93 93-91 159l18 231-52 108h267l-48-108 18-231c2-66-35-128-94-159z" fill="#222b28" opacity=".9"/>
+  <circle cx="820" cy="186" r="61" fill="#27312d" opacity=".92"/>
+  <path d="M714 734h220" stroke="#bd4a3f" stroke-width="6" opacity=".72"/>
+  <path d="M90 140c130-80 235 5 320-60M1130 790c115-58 220 21 340-45" fill="none" stroke="#26362d" stroke-width="14" stroke-linecap="round" opacity=".25"/>
+</svg>

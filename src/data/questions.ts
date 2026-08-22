@@ -124,3 +124,20 @@ export const MOCK_QUESTIONS: IQuestion[] = [
     ],
   },
 ]
+
+// Every result character receives several high-signal answer paths. These
+// weights extend the original eight-character question set without changing it.
+const EXTRA_OPTION_WEIGHTS: Record<string, Record<string, number>> = {
+  '1a': { quyuan: 2, yangguifei: 1 }, '1b': { wangyangming: 3, simaqian: 2, wangxizhi: 2 }, '1c': { zhuyuanzhang: 3, banchao: 3, qijiguang: 2, mulan: 2 }, '1d': { baijuyi: 2, dufu: 1 },
+  '2a': { baijuyi: 3, yangguifei: 2 }, '2b': { dufu: 3, simaqian: 3, wangxizhi: 2 }, '2c': { zhuyuanzhang: 2, qijiguang: 3, banchao: 2 }, '2d': { wangyangming: 2, quyuan: 2, mulan: 2 },
+  '3a': { zhuyuanzhang: 3, banchao: 2, qijiguang: 2 }, '3b': { wangxizhi: 2, quyuan: 2 }, '3c': { wangyangming: 3, dufu: 1, baijuyi: 1 }, '3d': { xinqiji: 2, simaqian: 2, yangguifei: 2 },
+  '4a': { mulan: 3, xinqiji: 2 }, '4b': { baijuyi: 2, yangguifei: 2 }, '4c': { wangyangming: 3, qijiguang: 2, simaqian: 2 }, '4d': { wangxizhi: 3, dufu: 2, quyuan: 2 },
+  '5a': { qijiguang: 3, banchao: 2, zhuyuanzhang: 2 }, '5b': { xinqiji: 3, quyuan: 2, yangguifei: 2 }, '5c': { wangxizhi: 3, wangyangming: 2, baijuyi: 2 }, '5d': { yangguifei: 2, dufu: 2, simaqian: 2 },
+  '6a': { qijiguang: 3, wangyangming: 2, simaqian: 2 }, '6b': { mulan: 3, banchao: 3, xinqiji: 2 }, '6c': { zhuyuanzhang: 3, qijiguang: 2 }, '6d': { yangguifei: 3, baijuyi: 2, quyuan: 2, wangxizhi: 2 },
+  '7a': { zhuyuanzhang: 3, banchao: 2, qijiguang: 2 }, '7b': { xinqiji: 2, quyuan: 2, yangguifei: 2 }, '7c': { wangyangming: 3, baijuyi: 2, wangxizhi: 2 }, '7d': { simaqian: 3, dufu: 2, mulan: 2 },
+  '8a': { mulan: 3, simaqian: 2, qijiguang: 2 }, '8b': { wangyangming: 3, banchao: 2, zhuyuanzhang: 2 }, '8c': { xinqiji: 2, zhuyuanzhang: 2, mulan: 2 }, '8d': { wangxizhi: 3, quyuan: 2, yangguifei: 2, baijuyi: 2 },
+  '9a': { wangxizhi: 3, quyuan: 2 }, '9b': { dufu: 3, simaqian: 2, baijuyi: 2 }, '9c': { yangguifei: 2, banchao: 2, zhuyuanzhang: 2 }, '9d': { xinqiji: 2, mulan: 3, qijiguang: 3 },
+  '10a': { yangguifei: 2, dufu: 2, baijuyi: 2 }, '10b': { banchao: 3, qijiguang: 2, zhuyuanzhang: 2 }, '10c': { xinqiji: 3, wangyangming: 2, simaqian: 2 }, '10d': { wangxizhi: 3, quyuan: 2, mulan: 2 },
+}
+
+MOCK_QUESTIONS.forEach((question) => question.options.forEach((option) => Object.assign(option.weights, EXTRA_OPTION_WEIGHTS[option.id])))

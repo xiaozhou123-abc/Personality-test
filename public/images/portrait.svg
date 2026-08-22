@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">古风人物水墨剪影</title>
+  <desc id="desc">历史人物性格测试结果页的本地插图</desc>
+  <rect width="800" height="1000" fill="#ede5d5"/>
+  <circle cx="605" cy="180" r="86" fill="#b34339" opacity=".72"/>
+  <path d="M0 815c165-112 278 15 421-111c125-110 243 23 379-94v390H0Z" fill="#718171" opacity=".55"/>
+  <path d="M0 875c165-82 324 34 475-69c105-72 202 11 325-61v255H0Z" fill="#33473b" opacity=".72"/>
+  <path d="M407 174c-72 42-108 120-97 203l28 195-94 228h332l-89-228 26-195c11-83-26-161-106-203z" fill="#252d29"/>
+  <circle cx="410" cy="151" r="73" fill="#29322d"/>
+  <path d="M349 142c33-66 96-75 138-15" fill="none" stroke="#202722" stroke-width="26" stroke-linecap="round"/>
+  <path d="M162 889h475" stroke="#b34339" stroke-width="8" opacity=".8"/>
+</svg>
